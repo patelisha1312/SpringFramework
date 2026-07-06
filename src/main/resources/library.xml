@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="lib" class="com.spring.core.Library">
+        <property name="books">
+            <list>
+                <ref bean="book1"/>
+                <ref bean="book2"/>
+                <ref bean="book3"/>
+            </list>
+        </property>
+    </bean>
+    <bean id="book1" class="com.spring.core.Book">
+        <constructor-arg value="111"/>
+        <constructor-arg value="JAVA"/>
+    </bean>
+    <bean id="book2" class="com.spring.core.Book">
+        <constructor-arg value="112"/>
+        <constructor-arg value="Spring"/>
+    </bean>
+
+    <bean id="book3" class="com.spring.core.Book">
+        <constructor-arg value="113"/>
+        <constructor-arg value="Hibernate"/>
+    </bean>
+</beans>
